@@ -94,7 +94,15 @@ export const GitHistoryRow = React.forwardRef<HTMLElement, GitHistoryRowProps>(
                 {item.subject}
               </span>
             </TooltipTrigger>
-            <TooltipContent side="bottom" sideOffset={6} className="max-w-96 whitespace-pre-wrap">
+            <TooltipContent
+              side="bottom"
+              sideOffset={6}
+              // Why: the base tooltip's text-balance re-balances authored lines,
+              // splitting lines near the 72-column commit convention; opt back
+              // into normal wrapping and widen past the old max-w-96 so a
+              // conventional 72-column line stays on one visual line.
+              className="max-w-[80ch] whitespace-pre-wrap text-wrap"
+            >
               {rowTooltip}
             </TooltipContent>
           </Tooltip>
